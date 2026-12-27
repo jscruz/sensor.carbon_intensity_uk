@@ -1,0 +1,6 @@
+# Home Assistant 2024.11.0, the oldest version that hacs.json allows (Python 3.12 or 3.13)
+pytest-homeassistant-custom-component==0.13.181
+# Home Assistant 2024.11 does not work with josepy 2
+josepy<2
+# Same version as in manifest.json
+carbon_intensity_uk==1.0.1

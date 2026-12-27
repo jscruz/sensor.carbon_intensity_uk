@@ -1,0 +1,6 @@
+# Home Assistant 2026.10.4 (needs Python 3.14)
+pytest-homeassistant-custom-component==0.13.375
+# The version that this Home Assistant release uses; newer ones break the test harness
+habluetooth==7.1.2
+# Same version as in manifest.json
+carbon_intensity_uk==1.0.1
