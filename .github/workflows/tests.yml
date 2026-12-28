@@ -1,0 +1,33 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    name: Tests (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: current Home Assistant
+            python-version: "3.14"
+            requirements: requirements_test.txt
+          - name: oldest supported Home Assistant
+            python-version: "3.13"
+            requirements: requirements_test_min.txt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python3 -m pip install -r ${{ matrix.requirements }}
+      - run: python3 -m pytest

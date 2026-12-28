@@ -10,6 +10,7 @@
             }
         },
         "error": {
+            "auth": "Postcode not recognised. Enter a full UK postcode (e.g. SW1A 1AA) or its outward code (e.g. SW1A).",
             "postcode": "Postcode is wrong."
         },
         "abort": {

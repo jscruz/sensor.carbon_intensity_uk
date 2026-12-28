@@ -55,6 +55,8 @@ custom_components/carbon_intensity_uk/switch.py
 
 <!---->
 
+If the Carbon Intensity API is down when you add the integration, a well-formed postcode is still accepted. Home Assistant shows "Retrying setup" and creates the sensors once the API responds again.
+
 ## Contributions are welcome!
 
 If you want to contribute to this please read the [Contribution guidelines](CONTRIBUTING.md)

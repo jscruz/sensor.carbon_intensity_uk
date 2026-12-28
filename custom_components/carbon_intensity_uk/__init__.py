@@ -51,7 +51,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         _LOGGER.warning(
             "Initial data fetch failed for postcode %s — will retry on next poll", postcode
         )
-        raise ConfigEntryNotReady
+        raise ConfigEntryNotReady("Carbon Intensity API returned no usable data")
 
     hass.data[DOMAIN][entry.entry_id] = coordinator
 

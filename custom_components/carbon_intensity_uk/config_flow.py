@@ -1,17 +1,30 @@
 """Adds config flow for Carbon Intensity."""
+import re
+
+import aiohttp
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
 import logging
 _LOGGER = logging.getLogger(__name__)
 
-from carbonintensity.client import Client as CarbonIntentisityApi
+from carbonintensity.client import (
+    Client as CarbonIntentisityApi,
+    InvalidPostcodeError,
+    normalize_postcode,
+)
 
 from custom_components.carbon_intensity_uk.const import (  # pylint: disable=unused-import
     CONF_POSTCODE,
     DOMAIN,
     PLATFORMS,
 )
+
+# Outward code of a UK postcode, e.g. SW1A
+OUTWARD_CODE = re.compile(r"[A-Z]{1,2}[0-9][A-Z0-9]?")
+
+# Known to exist (Westminster), used to tell an API outage from a wrong postcode
+REFERENCE_OUTWARD_CODE = "SW1A"
 
 
 class CarbonIntensityFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
@@ -63,14 +76,45 @@ class CarbonIntensityFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     async def _test_credentials(self, postcode):
-        """Return true if credentials is valid."""
+        """Return false only if the postcode itself is at fault.
+
+        If the API is failing, a well-formed postcode is accepted: Home Assistant
+        keeps retrying the setup of the entry until the API recovers.
+        """
         try:
-            client = CarbonIntentisityApi(postcode)
-            await client.async_get_data()
+            await CarbonIntentisityApi(postcode).async_get_data()
             _LOGGER.debug("API connectivity test for postcode %s succeeded", postcode)
             return True
         except Exception as exception:  # pylint: disable=broad-except
             _LOGGER.warning("API connectivity test for postcode %s failed: %s", postcode, exception)
+            error = exception
+
+        outward_code = normalize_postcode(postcode)
+        if not OUTWARD_CODE.fullmatch(outward_code):
+            return False
+        if isinstance(error, aiohttp.ClientResponseError) and error.status == 400:
+            return False
+        # The API gives the same empty answer for an unknown postcode as it does for
+        # every postcode during an outage, so check one that is known to exist.
+        if (
+            isinstance(error, InvalidPostcodeError)
+            and outward_code != REFERENCE_OUTWARD_CODE
+            and await self._api_knows_reference_postcode()
+        ):
+            return False
+
+        _LOGGER.warning(
+            "Carbon Intensity API is not returning data, accepting the postcode without checking it"
+        )
+        return True
+
+    async def _api_knows_reference_postcode(self):
+        """Return true if the API returns data for a postcode known to exist."""
+        try:
+            await CarbonIntentisityApi(REFERENCE_OUTWARD_CODE).async_get_data()
+            return True
+        except Exception as exception:  # pylint: disable=broad-except
+            _LOGGER.debug("API returned no data for the reference postcode: %s", exception)
         return False
 
 

@@ -48,6 +48,15 @@ Use [black](https://github.com/ambv/black) to make sure the code follows the sty
 
 ## Test your code modification
 
+Run the automated tests with Python 3.14:
+
+```bash
+python3 -m pip install -r requirements_test.txt
+python3 -m pytest
+```
+
+`tests/test_contract.py` guards the entity IDs and attributes that other projects, such as Predbat, depend on.
+
 This custom component is based on [blueprint template](https://github.com/custom-components/blueprint).
 
 It comes with development environement in a container, easy to launch
