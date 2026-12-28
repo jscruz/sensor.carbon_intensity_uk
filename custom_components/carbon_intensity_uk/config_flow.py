@@ -104,8 +104,7 @@ class CarbonIntensityFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
             return False
 
         _LOGGER.warning(
-            "Carbon Intensity API is not returning data, accepting postcode %s without checking it",
-            postcode,
+            "Carbon Intensity API is not returning data, accepting the postcode without checking it"
         )
         return True
 
