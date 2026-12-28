@@ -55,6 +55,15 @@ custom_components/carbon_intensity_uk/switch.py
 
 <!---->
 
+## Credits
+
+The forecast and low-carbon data in this integration build on work from the community:
+
+- [@jfparis](https://github.com/jfparis): the hourly forecast and the optimal low-carbon windows
+- [@alanmcgore](https://github.com/alanmcgore): the regional low-carbon generation percentage
+
+Thank you both!
+
 ## Contributions are welcome!
 
 If you want to contribute to this please read the [Contribution guidelines](CONTRIBUTING.md)
