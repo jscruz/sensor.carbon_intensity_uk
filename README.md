@@ -55,6 +55,10 @@ custom_components/carbon_intensity_uk/switch.py
 
 <!---->
 
+## Contributions are welcome!
+
+If you want to contribute to this please read the [Contribution guidelines](CONTRIBUTING.md)
+
 ## Credits
 
 The forecast and low-carbon data in this integration build on work from the community:
@@ -63,10 +67,6 @@ The forecast and low-carbon data in this integration build on work from the comm
 - [@alanmcgore](https://github.com/alanmcgore): the regional low-carbon generation percentage
 
 Thank you both!
-
-## Contributions are welcome!
-
-If you want to contribute to this please read the [Contribution guidelines](CONTRIBUTING.md)
 
 ***
 
