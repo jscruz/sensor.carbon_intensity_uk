@@ -63,12 +63,13 @@ If you want to contribute to this please read the [Contribution guidelines](CONT
 
 ## Credits
 
-The forecast and low-carbon data in this integration build on work from the community:
+Thank you to everyone whose work is part of this integration:
 
 - [@jfparis](https://github.com/jfparis): the hourly forecast and the optimal low-carbon windows
 - [@alanmcgore](https://github.com/alanmcgore): the regional low-carbon generation percentage
-
-Thank you both!
+- [@badguy99](https://github.com/badguy99): the national data, and text corrections
+- [@reedy](https://github.com/reedy): the HACS button in this README
+- [@markxroberts](https://github.com/markxroberts): compatibility with Home Assistant 2027.5
 
 ***
 
