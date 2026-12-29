@@ -32,6 +32,9 @@ Platform | Description
 
 <!---->
 
+To display the hourly forecast on your dashboard, see the
+[ApexCharts Card example](https://github.com/jscruz/sensor.carbon_intensity_uk#forecast-graph).
+
 ***
 
 [carbon_intensity_uk]: https://github.com/jscruz/sensor.carbon_intensity_uk
