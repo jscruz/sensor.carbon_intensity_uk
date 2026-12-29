@@ -57,6 +57,39 @@ custom_components/carbon_intensity_uk/switch.py
 
 If the Carbon Intensity API is down when you add the integration, a well-formed postcode is still accepted. Home Assistant shows "Retrying setup" and creates the sensors once the API responds again.
 
+## Forecast graph
+
+To plot up to 48 hours of regional carbon intensity, install the optional
+[ApexCharts Card](https://github.com/RomRider/apexcharts-card#installation).
+Add a **Manual** card to your dashboard and paste the YAML below. Replace
+`entity` with the ID of your **Current Intensity** sensor if it differs.
+
+```yaml
+type: custom:apexcharts-card
+header:
+  show: true
+  title: Carbon Intensity Forecast
+  show_states: false
+now:
+  show: true
+graph_span: 48h
+span:
+  start: hour
+series:
+  - entity: sensor.carbon_intensity_uk_current_intensity
+    name: Forecast
+    extend_to: false
+    data_generator: |
+      return (entity.attributes.forecast ?? []).map(({ from, intensity }) => [
+        Date.parse(from),
+        intensity,
+      ]);
+```
+
+The graph starts at the current hour. Each point shows the hourly average in
+gCO2/kWh at the start of its period. If the API supplies a shorter forecast,
+the line stops at the last available point.
+
 ## Contributions are welcome!
 
 If you want to contribute to this please read the [Contribution guidelines](CONTRIBUTING.md)
